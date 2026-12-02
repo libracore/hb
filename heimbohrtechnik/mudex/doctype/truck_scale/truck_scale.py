@@ -155,3 +155,29 @@ def switch_green_on(truck_scale):
         frappe.log_error(title="Switch signal error", message="Got status {0} with {1}".format(response.status_code, response.text))
         
     return
+
+@frappe.whitelist()
+def reset_signal(truck_scale):
+    scale = frappe.get_doc("Truck Scale", truck_scale)
+    password = get_decrypted_password("Truck Scale", truck_scale, "signal_password", False)
+    
+    # switch off red and green
+    response = requests.get(
+        "http://{ip}/rpc/Switch.Set".format(ip=scale.signal_ip),
+        params={'id': scale.signal_red_id, 'on': "false"},
+        auth=HTTPDigestAuth(scale.signal_user, password),
+        timeout=5
+    )
+    response = requests.get(
+        "http://{ip}/rpc/Switch.Set".format(ip=scale.signal_ip),
+        params={'id': scale.signal_green_id, 'on': "false"},
+        auth=HTTPDigestAuth(scale.signal_user, password),
+        timeout=5
+    )
+    
+    if response.status_code != 200:
+        frappe.log_error(title="Switch signal error", message="Got status {0} with {1}".format(response.status_code, response.text))
+    
+    switch_red_on(truck_scale)
+    
+    return

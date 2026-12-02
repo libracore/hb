@@ -105,11 +105,11 @@ def check_inactivity(yesterday, drilling_team, default_sender):
                 
     #if there are 3 missing dates in sequence, send Mail to Responsible
     if checked_dates >= 3:
-        make_email(
+        frappe.sendmail(
             recipients=frappe.db.get_value("Heim Settings", "Heim Settings", "feedback_responsible"),
             sender=default_sender[0]['email_id'],
             subject="Fehlende Bohrmeterrückmeldungen",
-            content="Guten Morgen,<br><br>{0} hat seit 3 Tagen keine Bohrmeter Rückmeldung eingereicht.".format(drilling_team),
-            send_email=True)
+            message="Guten Morgen,<br><br>{0} hat seit 3 Tagen keine Bohrmeter Rückmeldung eingereicht.".format(drilling_team)
+        )
     else:
         return

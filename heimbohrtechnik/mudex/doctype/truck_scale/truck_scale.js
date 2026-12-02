@@ -17,6 +17,10 @@ frappe.ui.form.on('Truck Scale', {
             frm.add_custom_button(__("Grün"), function() {
                 switch_signal_green(frm);
             }, __("Ampel"));
+
+            frm.add_custom_button(__("Reset"), function() {
+                reset_signal(frm);
+            }, __("Ampel"));
         }
     }
 });
@@ -50,6 +54,15 @@ function switch_signal_red(frm) {
 function switch_signal_green(frm) {
     frappe.call({
         'method': 'heimbohrtechnik.mudex.doctype.truck_scale.truck_scale.switch_green_on',
+        'args': {
+            'truck_scale': frm.doc.name
+        }
+    });
+}
+
+function reset_signal(frm) {
+    frappe.call({
+        'method': 'heimbohrtechnik.mudex.doctype.truck_scale.truck_scale.reset_signal',
         'args': {
             'truck_scale': frm.doc.name
         }
