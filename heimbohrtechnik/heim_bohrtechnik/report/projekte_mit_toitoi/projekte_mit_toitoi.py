@@ -35,6 +35,7 @@ def get_data(filters):
         WHERE 
             `tabConstruction Site Description`.`requires_toitoi` = 1
             AND `tabProject`.`expected_start_date` > CURDATE()
+            AND `tabProject`.`drilling_team` NOT LIKE "%Parkplatz%"
         ORDER BY `tabProject`.`expected_start_date` ASC;
         """
         
