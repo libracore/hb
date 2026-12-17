@@ -15,7 +15,7 @@ frappe.ui.form.on('Drilling Sample', {
 
 function fetch_project_data(frm) {
 	frappe.call({
-		method: 'heimbohrtechnik.heim_bohrtechnik.doctype.drilling_sample.drilling_sample.fetch_project_data',
+		method: 'heimbohrtechnik.templates.pages.drilling_sample_controller.fetch_project_data',
 		args: {
 			"project_name": frm.doc.project
 		},

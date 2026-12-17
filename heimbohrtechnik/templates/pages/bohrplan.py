@@ -23,15 +23,15 @@ def get_grid(key, from_date, to_date, drilling_team=None, customer=None, tv_mode
     if drilling_team:
         if not frappe.db.exists("Drilling Team", drilling_team):
             return {'error': 'Invalid drilling team'}
-        if not compare_digest(frappe.get_value("Drilling Team", drilling_team, "team_key"), key):
+        if not key or not compare_digest((frappe.get_value("Drilling Team", drilling_team, "team_key") or ""), key):
             return {'error': 'Invalid key'}
     elif customer:
         if not frappe.db.exists("Customer", customer):
             return {'error': 'Invalid customer'}
-        if not key or not compare_digest(frappe.get_value("Customer", customer, "key"), key):
+        if not key or not compare_digest((frappe.get_value("Customer", customer, "key") or ""), key):
             return {'error': 'Invalid key'} 
     elif tv_mode:
-        if not key or not compare_digest(frappe.get_value("Heim Settings", "Heim Settings", "tv_access_secret"), key):
+        if not key or not compare_digest((frappe.get_value("Heim Settings", "Heim Settings", "tv_access_secret") or ""), key):
             return {'error': 'Invalid key'}
     else:
         return {'error': 'Invalid request'}

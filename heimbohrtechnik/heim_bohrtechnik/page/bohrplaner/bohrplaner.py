@@ -670,7 +670,7 @@ def has_public_area_request(project):
         WHERE 
             `tabRequest for Public Area Use`.`project` = %(project)s 
             OR (`tabRelated Project`.`parenttype` = "Request for Public Area Use"  
-                AND `tabRelated Project`.`project` = "{project}");
+                AND `tabRelated Project`.`project` = "%(project)s");
         """,
         {'project': project}, as_dict=True)
         

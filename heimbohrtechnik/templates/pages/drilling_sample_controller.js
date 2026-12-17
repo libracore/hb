@@ -108,7 +108,7 @@ function get_project() {
         frappe.msgprint( 
             __("Kein Projekt und/oder Schlüssel gefunden. Bitte die Anwendung über einen gültigen Link starten."), 
             __("Fehler") ,
-            indictaor="red"
+            indicator="red"
         );
     }
     return global.project;

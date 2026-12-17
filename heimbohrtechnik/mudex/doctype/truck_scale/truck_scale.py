@@ -162,22 +162,22 @@ def reset_signal(truck_scale):
     password = get_decrypted_password("Truck Scale", truck_scale, "signal_password", False)
     
     # switch off red and green
-    response = requests.get(
+    response1 = requests.get(
         "http://{ip}/rpc/Switch.Set".format(ip=scale.signal_ip),
         params={'id': scale.signal_red_id, 'on': "false"},
         auth=HTTPDigestAuth(scale.signal_user, password),
         timeout=5
     )
-    response = requests.get(
+    response2 = requests.get(
         "http://{ip}/rpc/Switch.Set".format(ip=scale.signal_ip),
         params={'id': scale.signal_green_id, 'on': "false"},
         auth=HTTPDigestAuth(scale.signal_user, password),
         timeout=5
     )
     
-    if response.status_code != 200:
-        frappe.log_error(title="Switch signal error", message="Got status {0} with {1}".format(response.status_code, response.text))
-    
-    switch_red_on(truck_scale)
+    if response1.status_code != 200 or response2.status_code != 200:
+        frappe.log_error(title="Switch signal error", message="Got status {0}/{1} with {2}/{3}".format(response1.status_code, response2.status_code, response1.text, response2.text))
+    else:
+        switch_red_on(truck_scale)
     
     return

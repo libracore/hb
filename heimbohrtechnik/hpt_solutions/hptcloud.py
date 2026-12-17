@@ -87,6 +87,8 @@ def send_project(project, debug=False):
 @frappe.whitelist(allow_guest=True)
 def post_report(customer, secret, project, report, report_name, device_type, hole_id="", passed=0):
     settings = frappe.get_doc("HPT Settings", "HPT Settings")
+    if not secret or not settings.hpt_cloud_secret:
+        return {'success': False}
     if not settings.hpt_cloud_customer or not settings.hpt_cloud_secret:
         frappe.log_error( "Posting report from hptcloud to ERP failed: missing configuration", "hptcloud" )
         return {'success': False}
